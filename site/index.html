@@ -106,7 +106,7 @@
     <article class="project">
       <h3><a href="https://caro.md/">caro.md</a></h3>
       <p>caro.md imports cars to Moldova from Korea, China and the USA, and it is in production. I build its Next.js web app; a Django admin and API sit behind it.</p>
-      <p>The hard part is the Korean catalog: 9,000+ cars read live from the source marketplace through a pool of proxy exits, with Redis caching and a stale copy served when the source fails.</p>
+      <p>The hard part is the Korean catalog: 9,000+ cars read live from the source marketplace, with Redis caching and a stale copy served when the source fails.</p>
       <p>A calculator turns a car on another continent into a turnkey price: car price, auction fees, shipping and Moldovan customs from the official customs API, in USD, EUR and MDL at live rates.</p>
       <ul class="practices">
         <li>The design lives in one Pencil file with every page and reusable component. The agent edits it through Pencil's MCP server and checks each change on a rendered screenshot.</li>
@@ -219,7 +219,7 @@
       <div><dt>Quality</dt><dd>Playwright end-to-end tests, Lighthouse (performance, accessibility), WCAG AA contrast, Core Web Vitals, SEO (structured data, sitemaps, link previews), Sentry</dd></div>
       <div><dt>Mobile</dt><dd>React Native, Expo, native navigation, Fastlane, offline storage (WatermelonDB), audio (react-native-track-player), native modules</dd></div>
       <div><dt>Backend &amp; data</dt><dd>Node.js, NestJS, Hono, Prisma, PostgreSQL, Redis, Django admin, REST, GraphQL, Python (agent tooling)</dd></div>
-      <div><dt>Integrations</dt><dd>Stripe, Clerk, Resend, Firebase, third-party APIs and proxies</dd></div>
+      <div><dt>Integrations</dt><dd>Stripe, Clerk, Resend, Firebase, third-party APIs</dd></div>
       <div><dt>Delivery</dt><dd>GitHub Actions, Docker, Dokploy, Orval API clients, ESLint / oxlint, Husky, Bun</dd></div>
     </dl>
   </section>
