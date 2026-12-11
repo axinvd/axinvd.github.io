@@ -14,17 +14,25 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs on purpose. deploy-pages looks the artifact up once, and right after the upload the listing can
+# still be empty (actions/deploy-pages#451: the lag is 0.4 to about 6 s, and a re-run cannot recover). The
+# start of the second job puts seconds between the upload and the lookup. One job again once the action
+# retries the lookup or takes the artifact id.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

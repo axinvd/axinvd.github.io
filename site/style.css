@@ -1,34 +1,40 @@
-/* One reading column hung on a left spine. The spine is the page's one motion: as the reader
-   scrolls, its fill follows and its nodes (sections and positions) tick from pending to done.
-   Only the spine moves: text is never hidden, dimmed or delayed, and with no script or with
-   reduced motion the page stands in its finished state. On a phone the spine is a thin rail in
-   the side padding, so it costs the text column no width (design.md, Screens). */
+/* An index rail and a ledger (variant a of site-dark-two-column, chosen by the owner 2026-12-11).
+   On a desktop the header is a full-height panel on the left edge of the window — the photo, the name,
+   the role, a numbered index of the sections and the contacts — and stays while the page scrolls. The
+   content beside it is a ledger: each section's heading sits in a margin column and stays beside its
+   section while it is read, the text runs in a measured column next to it, the index number of the
+   section repeats in the rail and in the margin. On a phone the panel becomes the top of the page: the
+   photo beside the name, the index and the contacts under them, then one column of text; below 1024 px
+   the index sticks to the top of the window once it gets there, and each section opens with the
+   strongest rule of the page. On a wide desktop the ledger is centred in the space beside the rail.
+   No motion: the only script marks the section being read in the index (aria-current). */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
 
-  --bg: #f7f8f9;
-  --surface: #ffffff;
-  --fg: #14171a;
-  --muted: #50575f;
-  --line: #d9dde1;
-  --line-strong: #7d858d;
-  --accent: #0b7a4b;
-  --link: #0b6b42;
-  --code-bg: #eceef1;
-  --focus: #14171a;
+  /* Dark is the page's own theme; light is the override for a light system */
+  --bg: #0f1113;
+  --panel: #13161a;
+  --fg: #e9ecef;
+  --muted: #a3abb4;
+  --line: #262b31;
+  --line-strong: #4a525b;
+  --accent: #3fd18f;
+  --link: #5fdca3;
+  --code-bg: #1d2125;
+  --focus: #e9ecef;
+  --invert-bg: #e9ecef;
+  --invert-fg: #0f1113;
 
-  --font-display: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  --t-xs: 0.8125rem;
-  --t-sm: 0.875rem;
-  --t-base: 1.0625rem;
-  --t-lead: 1.125rem;
-  --t-h3: 1.25rem;
-  --t-h2: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
-  --t-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --t-xs: 0.8125rem;   /* 13 */
+  --t-sm: 0.875rem;    /* 14 */
+  --t-base: 1rem;      /* 16 */
+  --t-lede: 1rem;
+  --t-h3: 1.125rem;    /* 18 */
+  --t-h2: 1.25rem;     /* 20 */
+  --t-h1: 1.75rem;     /* 28 */
 
   --s1: 4px;
   --s2: 8px;
@@ -39,39 +45,27 @@
   --s7: 48px;
   --s8: 64px;
 
-  --dur: 250ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
-
-  /* Phone: the column takes the full width, the spine sits in the side padding */
   --pad: 16px;
-  --gutter: 0px;
-  --spine-x: calc(var(--pad) / -2);
-  --col: 50rem;
-  --radius: 6px;
+  --photo: 72px;
+  --margin-col: 11rem;
+  --radius: 4px;
+  --nav-h: 42px;       /* the index strip on a phone: 40 px links and its two rules */
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --bg: #0f1113;
-    --surface: #16191c;
-    --fg: #e9ecef;
-    --muted: #a3abb4;
-    --line: #2a2f35;
-    --line-strong: #6b737c;
-    --accent: #3fd18f;
-    --link: #5fdca3;
-    --code-bg: #1d2125;
-    --focus: #e9ecef;
-  }
-}
-
-@media (min-width: 768px) {
-  :root {
-    --t-lead: 1.25rem;
-    --pad: 32px;
-    --gutter: 56px;
-    --spine-x: calc(var(--gutter) / -2);
+    --bg: #f7f8f9;
+    --panel: #eceef1;
+    --fg: #14171a;
+    --muted: #50575f;
+    --line: #d5d9de;
+    --line-strong: #8a929a;
+    --accent: #0b7a4b;
+    --link: #0b6b42;
+    --code-bg: #e3e6ea;
+    --focus: #14171a;
+    --invert-bg: #14171a;
+    --invert-fg: #f7f8f9;
   }
 }
 
@@ -80,33 +74,33 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  padding: 0 var(--pad);
   background: var(--bg);
   color: var(--fg);
-  font: 400 var(--t-base)/1.6 var(--font-body);
+  font: 400 var(--t-base)/1.6 var(--font);
   overflow-wrap: break-word;
 }
 p { margin: 0; }
 p, li, dd { text-wrap: pretty; }
+ul { margin: 0; padding: 0; }
 .nowrap { white-space: nowrap; }
 a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
   text-decoration-color: var(--line-strong);
 }
-/* Links in the text read as ordinary links: underlined, in the link colour */
 main a, .colophon a { color: var(--link); text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-family: inherit;
+  font-size: 0.9375em;
   background: var(--code-bg);
-  padding: 0.1em 0.3em;
-  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
   white-space: nowrap;
 }
+strong { font-weight: 700; }
 
 .skip-link {
   position: absolute;
@@ -114,38 +108,92 @@ code {
   top: var(--s4);
   z-index: 10;
   padding: var(--s2) var(--s4);
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--invert-bg);
+  color: var(--invert-fg);
   border-radius: var(--radius);
   text-decoration: none;
-  transform: translateY(-200%);
 }
-.skip-link:focus { transform: none; }
+/* Until it has keyboard focus the link is clipped to nothing: no box to see, not even when the page is
+   pulled past its top (design.md, Screens) */
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
-/* One column; on wide screens the gutter on its left holds the spine */
-.masthead, main, .colophon {
-  max-width: var(--col);
+/* ---------- The rail (header) ---------- */
+
+/* Phone: the photo beside the name and the role; the index and the contacts across the width */
+.rail {
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr);
+  column-gap: var(--s4);
+  align-items: start;
+  max-width: 44rem;
   margin-inline: auto;
-  padding-left: var(--gutter);
+  padding: var(--s5) var(--pad) 0;
 }
-
-/* Header */
-.masthead { padding-top: var(--s6); padding-bottom: var(--s5); }
+.portrait {
+  grid-row: 1 / span 2;
+  display: block;
+  width: var(--photo);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  background: var(--panel);
+}
 h1 {
   margin: 0;
-  font: 600 var(--t-h1)/1.04 var(--font-display);
-  letter-spacing: -0.025em;
+  font: 700 var(--t-h1)/1.1 var(--font);
+  letter-spacing: -0.04em;
 }
 .role {
   margin-top: var(--s2);
-  font-size: var(--t-lead);
-  line-height: 1.4;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.5;
 }
+.index, .contacts { grid-column: 1 / -1; }
+
+/* The index: section links, numbered like the margin of the ledger */
+.index { margin-top: var(--s4); }
+.index ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s2);
+  counter-reset: sec;
+  border-block: 1px solid var(--line);
+}
+.index li { counter-increment: sec; }
+.index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  min-height: 40px;
+  color: var(--fg);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+/* On a phone the numbers stay in the margin labels; the index shows them from the tablet width up */
+.index a::before {
+  content: counter(sec, decimal-leading-zero) / "";
+  display: none;
+  color: var(--muted);
+}
+.index a[aria-current] { color: var(--accent); }
+.index a[aria-current]::before { color: var(--accent); }
+
+/* The contacts: compact chips; the PDF is the one filled */
 .contacts { margin-top: var(--s4); font-style: normal; }
 .contacts-links {
   list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
@@ -157,234 +205,326 @@ h1 {
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
   color: var(--fg);
-  font: 500 var(--t-sm)/1 var(--font-mono);
-  letter-spacing: 0.01em;
+  font-size: var(--t-xs);
+  line-height: 1;
   text-decoration: none;
 }
+.contacts-links a[href$=".pdf"] {
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
+  color: var(--invert-fg);
+  font-weight: 700;
+}
 @media (max-width: 380px) {
+  :root { --pad: 12px; }
   .contacts-links a { padding: 0 var(--s2); }
 }
-.contacts-links a[href$=".pdf"] {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
+
+/* ---------- Phone and tablet: the index sticks, the sections are ruled (design.md, Screens) ---------- */
+@media (max-width: 1023px) {
+  /* The header spans the whole page as a subgrid, so the index can stick to the end of it: rows of the
+     name, the role, the index (its own height), the contacts, then main and the footer */
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto calc(var(--s4) + var(--nav-h)) auto auto auto;
+  }
+  .rail { grid-column: 1; grid-row: 1 / -1; grid-template-rows: subgrid; width: 100%; }
+  .portrait { grid-column: 1; grid-row: 1 / span 2; }
+  h1 { grid-column: 2; grid-row: 1; }
+  .role { grid-column: 2; grid-row: 2; }
+  .contacts { grid-row: 4; }
+  /* placed explicitly: they share the column with the header, which spans every row */
+  main { grid-column: 1; grid-row: 5; width: 100%; }
+  .colophon { grid-column: 1; grid-row: 6; width: 100%; }
+
+  /* The index stays in its place until it reaches the top of the window, then stays there */
+  .index {
+    grid-row: 3 / -1;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: var(--nav-h);
+    background: var(--bg);
+  }
+  .index ul { height: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .index li { flex: none; }
+  .index a:focus-visible { outline-offset: -2px; }
+  /* A section reached through the index opens below the strip */
+  html { scroll-padding-top: calc(var(--nav-h) + var(--s6)); }
+
+  /* A section opens with the strongest rule of the phone page, in the gap above it, so that it takes
+     none of the section's height; the entry right under the heading drops its own rule */
+  main > section:not(.intro) { position: relative; }
+  main > section:not(.intro)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(-1 * var(--s4));
+    height: 2px;
+    background: var(--line-strong);
+  }
+  main > section > h2 + :is(.project, .org) { padding-top: 0; border-top: 0; }
 }
 
-@media (min-width: 768px) {
-  .masthead { padding-top: var(--s8); padding-bottom: var(--s7); }
-  .role { margin-top: var(--s4); }
-  .contacts { margin-top: var(--s6); }
-  .contacts-links a { padding: 0 var(--s3); }
+/* ---------- The ledger (main) ---------- */
+
+main {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: var(--s6) var(--pad) var(--s8);
+}
+main > section + section { margin-top: var(--s8); }
+
+/* Section heading: on a phone above its section; the number comes from the same counter as the index */
+main { counter-reset: sec; }
+main h2 {
+  counter-increment: sec;
+  margin: 0 0 var(--s4);
+  font: 700 var(--t-h2)/1.3 var(--font);
+  letter-spacing: -0.02em;
+}
+main h2::before {
+  content: counter(sec, decimal-leading-zero) / "";
+  margin-right: 1ch;
+  color: var(--accent);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
-/* The spine: a track, and the fill scaled by --run (set by the script; full without it) */
-main { position: relative; padding-bottom: var(--s8); }
-main::before, main::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--gutter) + var(--spine-x) - 1px);
-  width: 2px;
-  border-radius: 1px;
-}
-main::before { background: var(--line); }
-main::after {
-  background: var(--accent);
-  transform-origin: 50% 0;
-  transform: scaleY(var(--run, 1));
-}
-
-/* Nodes on the spine: sections (diamond) and positions */
-main h2, .position { position: relative; }
-main h2 { --node: 10px; --node-y: 0.575em; }
-.position { --node: 8px; --node-y: 0.8em; }
-@media (min-width: 768px) {
-  main h2 { --node: 14px; }
-  .position { --node: 10px; }
-}
-:is(main h2, .position)::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: calc(var(--spine-x) - var(--node) / 2);
-  top: calc(var(--node-y) - var(--node) / 2);
-  width: var(--node);
-  height: var(--node);
-  border: 2px solid var(--fg);
-  border-radius: 50%;
-  background: var(--fg);
-}
-main h2::before { border-radius: 2px; rotate: 45deg; }
-
-/* Pending: only while the script runs, and only the node itself — never the text beside it */
-.spine-run :is(main h2, .position):not(.is-passed)::before {
-  border-color: var(--line-strong);
-  background: var(--bg);
-  transform: scale(0.75);
-}
-
-/* Intro: who, what, and the two outcomes, all on the first phone screen */
-.intro .lede { max-width: 36em; font-size: var(--t-lead); line-height: 1.55; }
+/* Intro */
+.intro .lede { font-size: var(--t-lede); line-height: 1.55; }
 .intro .open {
   position: relative;
-  margin-top: var(--s4);
+  margin-top: var(--s3);
   padding-left: 18px;
-  font: 500 var(--t-sm)/1.5 var(--font-mono);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.5;
 }
 .intro .open::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 2px;
   top: calc(0.75em - 4px);
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
 }
-.outcomes, .practices, .notes {
+.outcomes {
   list-style: none;
-  margin: var(--s4) 0 0;
-  padding: 0;
+  margin-top: var(--s4);
   display: grid;
-  gap: var(--s2);
-  max-width: 65ch;
+  gap: var(--s3);
 }
-:is(.outcomes, .practices, .notes) > li { position: relative; padding-left: 18px; }
-:is(.outcomes, .practices, .notes) > li::before {
-  content: "";
+.outcomes > li {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line-strong);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Lists with a dash */
+.practices, .notes { list-style: none; display: grid; gap: var(--s2); }
+:is(.practices, .notes) > li { position: relative; padding-left: 2ch; }
+:is(.practices, .notes) > li::before {
+  content: "–";
   position: absolute;
   left: 0;
-  top: calc(0.75em - 1px);
-  width: 10px;
-  height: 2px;
-  background: var(--fg);
-}
-.outcomes > li { font-weight: 500; }
-
-/* Sections */
-main > section + section { margin-top: var(--s8); }
-main h2 {
-  margin: 0 0 var(--s5);
-  font: 600 var(--t-h2)/1.15 var(--font-display);
-  letter-spacing: -0.015em;
-}
-
-/* Projects */
-.project {
-  padding: var(--s5);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-.project + .project { margin-top: var(--s4); }
-.project h3 {
-  margin: 0 0 var(--s3);
-  font: 600 1.375rem/1.2 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.project h3 a { display: inline-flex; align-items: center; min-height: 44px; }
-.project p { max-width: 65ch; font-size: 1rem; }
-.project p + p, .project .practices + p { margin-top: var(--s3); }
-.project .practices { margin-block: var(--s3) 0; font-size: 1rem; }
-.project .project-meta {
-  margin-top: var(--s4);
   color: var(--muted);
-  font: 500 var(--t-sm)/1.5 var(--font-mono);
 }
-.projects-note { margin-top: var(--s5); max-width: 65ch; color: var(--muted); }
 
-/* The harness case: short prose, real subheadings, three small lists, all in 16px body type. On a
-   phone it stays within a screen and a half (1266 px at 390 and 375, cv-page «The case fits a
-   screen and a half»); the D7 copy is sized for that. */
-.case { font-size: 1rem; line-height: 1.5; }
-.case > p { max-width: 65ch; }
+/* Projects: entries of the ledger, ruled, no cards */
+.project { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.project + .project { margin-top: var(--s6); }
+.project h3 { margin: 0 0 var(--s2); font: 700 var(--t-h3)/1.3 var(--font); letter-spacing: -0.02em; }
+.project h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.project p + p, .project .practices + p { margin-top: var(--s3); }
+.project .practices { margin-top: var(--s3); }
+.project .project-meta { margin-top: var(--s3); color: var(--muted); font-size: var(--t-xs); line-height: 1.5; }
+.projects-note { margin-top: var(--s5); color: var(--muted); }
+
+/* The harness case: 16 px body, set tighter so it stays within a screen and a half on a phone
+   (cv-page «The harness case is short and dated»): hyphenated, a touch of negative tracking */
+.case { line-height: 1.5; hyphens: auto; -webkit-hyphens: auto; }
 .case > p + p { margin-top: var(--s3); }
-.case h3 {
-  margin: var(--s5) 0 0;
-  font: 600 var(--t-h3)/1.3 var(--font-display);
-  letter-spacing: -0.005em;
-}
+.case h3 { margin: var(--s5) 0 0; font: 700 var(--t-base)/1.4 var(--font); }
 .case h3 + p, .case .notes { margin-top: var(--s2); }
-.case .notes strong { font-weight: 600; }
-.case .asof { margin-top: var(--s4); color: var(--muted); }
+.case .asof { margin-top: var(--s3); color: var(--muted); }
+@media (max-width: 639px) {
+  .case { line-height: 1.45; letter-spacing: -0.03em; }
+  .case > p, .case li { text-wrap: wrap; }
+  main h2 { line-height: 1.2; }
+  .case h2 { margin-bottom: var(--s3); }
+  .case > p + p { margin-top: var(--s2); }
+  .case h3 { margin-top: var(--s3); line-height: 1.3; }
+  .case .notes { gap: var(--s1); }
+  .case .asof { margin-top: var(--s2); }
+}
 
 /* Experience */
-.experience-lead { max-width: 65ch; margin-bottom: var(--s6); }
-.org + .org { margin-top: var(--s7); }
-.org h3 {
-  margin: 0 0 var(--s4);
-  font: 600 var(--t-h3)/1.3 var(--font-display);
-  letter-spacing: -0.005em;
-}
+.experience-lead { margin-bottom: var(--s5); }
+.org { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.org + .org { margin-top: var(--s6); }
+.org h3 { margin: 0 0 var(--s3); font: 700 var(--t-h3)/1.35 var(--font); letter-spacing: -0.02em; }
 .position + .position { margin-top: var(--s5); }
-.position h4 { margin: 0; font: 600 var(--t-base)/1.5 var(--font-body); }
-.position .when { color: var(--muted); font: 500 var(--t-sm)/1.5 var(--font-mono); }
-.position ul { margin: var(--s2) 0 0; padding-left: 1.1em; max-width: 65ch; }
+.position h4 { margin: 0; font: 700 var(--t-base)/1.5 var(--font); }
+.position .when { color: var(--muted); font-size: var(--t-xs); line-height: 1.6; }
+.position ul { margin-top: var(--s2); padding-left: 2ch; list-style: none; }
+.position li { position: relative; }
+.position li::before { content: "–"; position: absolute; left: -2ch; color: var(--muted); }
 .position li + li { margin-top: var(--s1); }
 
 /* Skills */
 .skill-groups { margin: 0; display: grid; gap: var(--s4); }
 .skill-groups > div { display: grid; gap: var(--s1); }
-.skill-groups dt { font: 600 var(--t-sm)/1.6 var(--font-mono); letter-spacing: 0.01em; }
-.skill-groups dd { margin: 0; max-width: 65ch; }
-@media (min-width: 768px) {
-  .skill-groups { gap: 0; }
-  .skill-groups > div {
-    grid-template-columns: 10rem 1fr;
-    gap: var(--s4);
-    padding: var(--s3) 0;
-    border-top: 1px solid var(--line);
-  }
-  .skill-groups dt { padding-top: 2px; }
-}
+.skill-groups dt { color: var(--accent); font-weight: 700; font-size: var(--t-sm); }
+.skill-groups dd { margin: 0; }
 
 /* Education and languages */
-.degrees { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-.degree { display: block; font-weight: 600; }
+.degrees { list-style: none; display: grid; gap: var(--s3); }
+.degree { display: block; font-weight: 700; }
 .degree-where { display: block; color: var(--muted); }
-.languages { margin-top: var(--s5); }
+.languages { margin-top: var(--s4); }
 
 /* Footer */
-.colophon { padding-top: var(--s5); padding-bottom: var(--s8); }
+.colophon { max-width: 44rem; margin-inline: auto; padding: 0 var(--pad) var(--s7); }
 .colophon ul {
   list-style: none;
-  margin: 0;
-  padding: var(--s4) 0 0;
+  padding-top: var(--s3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--s5);
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font: 500 var(--t-sm)/1.5 var(--font-mono);
+  font-size: var(--t-xs);
 }
 .colophon li { min-height: 44px; display: flex; align-items: center; }
 .colophon a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Hover, for pointers only: colour feedback, never movement */
-@media (hover: hover) {
-  a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-  .contacts-links a:hover { border-color: var(--fg); }
+/* ---------- Tablet: more air, the outcomes side by side ---------- */
+@media (min-width: 640px) {
+  :root { --pad: 32px; --photo: 96px; --t-h1: 2.25rem; --t-lede: 1.125rem; }
+  .index ul { justify-content: start; gap: 0 var(--s5); }
+  .index a::before { display: inline; }
+  .outcomes { grid-template-columns: 1fr 1fr; gap: var(--s5); }
+  .position { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: baseline; }
+  .position .when { text-align: right; white-space: nowrap; }
+  .position ul { grid-column: 1 / -1; }
+  .skill-groups { gap: 0; }
+  .skill-groups > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
-/* The one motion, only when the reader has not asked for less: hover and focus change at once */
-@media (prefers-reduced-motion: no-preference) {
-  /* The spine: nodes tick to done on the way down (enter), back to pending on the way up (exit) */
-  :is(main h2, .position)::before {
-    transition:
-      transform var(--dur) var(--ease-out),
-      background-color var(--dur) var(--ease-out),
-      border-color var(--dur) var(--ease-out);
-  }
-  .spine-run :is(main h2, .position):not(.is-passed)::before {
-    transition-duration: 160ms;
-    transition-timing-function: var(--ease-in);
+/* ---------- Desktop: the rail on the left edge, the ledger beside it ---------- */
+@media (min-width: 1024px) {
+  :root { --photo: 160px; --t-h1: 2.5rem; --t-lede: 1.25rem; --t-h3: 1.25rem; }
+
+  :root { --rail-w: clamp(300px, 26vw, 360px); }
+  body {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    /* The panel's colour runs the full height, so the rail reads as one panel at any scroll */
+    background-image: linear-gradient(to right, var(--panel) 0 calc(var(--rail-w) - 1px), var(--line) 0 var(--rail-w), var(--bg) 0);
   }
 
-  /* Classes the script sets before the first frame do not animate */
-  .spine-still *, .spine-still *::before, .spine-still *::after { transition: none !important; }
+  .rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: var(--s6) var(--s6) var(--s5);
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+  }
+  .portrait { width: var(--photo); }
+  h1 { margin-top: var(--s5); line-height: 1.05; }
+  .role { margin-top: var(--s3); font-size: var(--t-sm); }
+
+  .index { margin-top: var(--s6); }
+  .index ul { display: grid; gap: 0; border: 0; }
+  .index a {
+    display: flex;
+    gap: 1.5ch;
+    min-height: 34px;
+    font-size: var(--t-sm);
+  }
+  .index a[aria-current] { font-weight: 700; }
+
+  .contacts { margin-top: auto; padding-top: var(--s5); }
+  .contacts-links { gap: 6px; }
+  .contacts-links a { min-height: 32px; padding: 0 var(--s2); }
+
+  main, .colophon {
+    grid-column: 2;
+    width: 100%;
+    max-width: 62rem;
+    /* Centred in the space beside the rail once that space is wider than the ledger (design.md, Screens) */
+    margin: 0 auto;
+    padding-inline: clamp(var(--s6), 4vw, var(--s8));
+  }
+  main { padding-top: var(--s8); padding-bottom: var(--s8); }
+  main > section + section { margin-top: 96px; }
+
+  /* Sections of the ledger: the heading in the margin column, stays beside its section */
+  main > section:not(.intro) {
+    display: grid;
+    grid-template-columns: var(--margin-col) minmax(0, 1fr);
+    column-gap: var(--s6);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line-strong);
+  }
+  /* The section's own rule opens its first entry, so that entry drops its rule */
+  main > section > h2 + :is(.project, .org) { padding-top: 0; border-top: 0; }
+  main > section:not(.intro) > * { grid-column: 2; min-width: 0; }
+  main > section:not(.intro) > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    align-self: start;
+    position: sticky;
+    top: var(--s6);
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.4;
+  }
+  main > section > h2 + * { margin-top: 0; }
+  .experience-lead + .org { padding-top: var(--s4); }
+
+  /* Intro across the whole width of the ledger */
+  .intro .lede { line-height: 1.5; letter-spacing: -0.01em; max-width: 72ch; }
+  .intro .open { margin-top: var(--s4); font-size: var(--t-sm); }
+  .outcomes { margin-top: var(--s6); }
+
+  .project p, .case > p, .notes, .practices, .experience-lead, .position ul, .projects-note { max-width: 68ch; }
+  .colophon ul { margin-left: calc(var(--margin-col) + var(--s6)); }
+}
+
+/* A short desktop window: the rail scrolls with the page rather than cut its foot */
+@media (min-width: 1024px) and (max-height: 679px) {
+  .rail { position: static; height: auto; min-height: 100vh; }
+}
+
+/* Hover, for pointers only: colour, never movement */
+@media (hover: hover) {
+  a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .index a:hover { color: var(--accent); }
+  .contacts-links a:hover { border-color: var(--fg); }
+  .contacts-links a[href$=".pdf"]:hover { background: var(--accent); border-color: var(--accent); color: var(--invert-fg); }
 }
